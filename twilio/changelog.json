@@ -1,0 +1,30 @@
+{
+	"contract": 1,
+	"name": "@absolutejs/auth-twilio",
+	"releases": [
+		{
+			"changes": [
+				{
+					"kind": "fixed",
+					"summary": "Builds its manifest with typebox 1.x, which @absolutejs/manifest 0.10 requires; with @sinclair/typebox, setting defaults were skipped",
+					"symbols": [
+						"manifest"
+					]
+				},
+				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Upgrade @absolutejs/auth to 0.70 or later (0.110.1 is tested) before upgrading this package; createTwilioVerificationProvider is called the same way.",
+						"manual": true
+					},
+					"summary": "Requires @absolutejs/auth 0.70 or later (peer range >=0.70.0 <0.111.0, tested on 0.110.1): auth releases before 0.70 pin @absolutejs/manifest 0.7, which would install a second manifest alongside this package's 0.10",
+					"symbols": [
+						"createTwilioVerificationProvider"
+					]
+				}
+			],
+			"date": "2026-12-10",
+			"version": "0.4.0"
+		}
+	]
+}

@@ -13,5 +13,5 @@
     "verbatimModuleSyntax": false,
     "allowSyntheticDefaultImports": true
   },
-  "include": ["src/**/*", "tests/**/*"]
+  "include": ["changelog/**/*", "src/**/*", "tests/**/*"]
 }
