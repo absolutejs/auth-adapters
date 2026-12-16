@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "fixed",
+					"summary": "Accept Auth 0.112 and 0.113 and align the runtime peer declaration with the tested Auth version.",
+					"symbols": [
+						"createTwilioVerificationProvider"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.4.2"
+		},
+		{
+			"changes": [
+				{
+					"kind": "fixed",
 					"summary": "Depends on @absolutejs/auth 0.111.0, so an app installs one copy: the peer range widens to >=0.70.0 <0.112.0 (tested on 0.111.0); the verification-provider contract it implements is unchanged",
 					"symbols": [
 						"createTwilioVerificationProvider"
