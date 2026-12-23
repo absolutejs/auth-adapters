@@ -88,17 +88,29 @@ const E164 = /^\+[1-9]\d{7,14}$/;
 const MIN_TTL_MS = 120_000;
 const MAX_TTL_MS = 86_400_000;
 
+/* Twilio errors about one phone number, not about Twilio or this account.
+ * `@absolutejs/auth/health` counts only `unavailable` as the SMS provider
+ * failing, so a bad number or one user's retries must not read as an outage.
+ * Account and configuration errors (bad credentials, a disabled channel or
+ * country, account-wide 20429 throttling) stay `unavailable`. */
+const USER_KINDS: Readonly<
+  Record<number, "invalid_destination" | "rate_limited">
+> = {
+  21211: "invalid_destination", // invalid 'To' number
+  21614: "invalid_destination", // not a mobile number
+  60205: "invalid_destination", // SMS not supported (landline)
+  60410: "invalid_destination", // Fraud Guard blocked this number's prefix
+  60203: "rate_limited", // max send attempts for this number
+  60212: "rate_limited", // too many concurrent requests for this number
+};
+
 const providerError = (error: unknown) => {
   const code =
     typeof error === "object" && error !== null && "code" in error
       ? Number(error.code)
       : undefined;
   const kind =
-    code === 60203
-      ? "rate_limited"
-      : code === 60205
-        ? "invalid_destination"
-        : "unavailable";
+    code === undefined ? "unavailable" : (USER_KINDS[code] ?? "unavailable");
   return new VerificationProviderError({
     cause: error,
     kind,

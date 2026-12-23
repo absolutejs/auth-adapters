@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/auth-twilio",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Twilio Verify provider for @absolutejs/auth MFA challenges.",
   "repository": {
     "type": "git",

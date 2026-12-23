@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "fixed",
+					"summary": "Twilio errors about one phone number (21211, 21614, 60410 → invalid_destination; 60212 → rate_limited) no longer read as unavailable, so auth health doesn't mark SMS down for one bad number",
+					"symbols": [
+						"createTwilioVerificationProvider"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.4.3"
+		},
+		{
+			"changes": [
+				{
+					"kind": "fixed",
 					"summary": "Accept Auth 0.112 and 0.113 and align the runtime peer declaration with the tested Auth version.",
 					"symbols": [
 						"createTwilioVerificationProvider"
