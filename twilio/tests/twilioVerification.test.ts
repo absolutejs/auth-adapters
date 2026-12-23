@@ -222,7 +222,13 @@ describe("createTwilioVerificationProvider", () => {
 
   test.each([
     [60203, "rate_limited"],
+    [60212, "rate_limited"],
     [60205, "invalid_destination"],
+    [21211, "invalid_destination"],
+    [21614, "invalid_destination"],
+    [60410, "invalid_destination"],
+    [20003, "unavailable"],
+    [20429, "unavailable"],
     [50000, "unavailable"],
   ] as const)("normalizes provider error %s", async (code, expectedKind) => {
     const mock = createClient();

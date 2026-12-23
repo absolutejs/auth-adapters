@@ -69,6 +69,20 @@ statuses fail closed.
   Twilio's start response does not expose the service token lifetime.
 - Prefer Twilio API keys in production when constructing the SDK client.
 
+## Failures and health
+
+Failures are `VerificationProviderError`s from `@absolutejs/auth`, which
+records them for `@absolutejs/auth/health` under `send:sms`: only
+`unavailable` counts as the provider failing. Errors about one phone number
+are typed so they don't read as an outage: an invalid or non-mobile number,
+a landline, or a number Fraud Guard blocks (21211, 21614, 60205, 60410) is
+`invalid_destination`, and too many attempts or concurrent requests for one
+number (60203, 60212) is `rate_limited`. Bad credentials, a disabled channel
+or country, account-wide throttling and anything unknown stay `unavailable`.
+A failed check for an expired verification (20404) or too many wrong codes
+(60202) is a result, not an error. The Twilio client's own 30-second default
+deadline applies; pass `timeout` when creating the client to change it.
+
 ## License
 
 Apache-2.0.
