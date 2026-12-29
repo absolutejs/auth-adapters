@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/auth-twilio",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Twilio Verify provider for @absolutejs/auth MFA challenges.",
   "repository": {
     "type": "git",
@@ -65,13 +65,15 @@
       "import": "./dist/manifest.js",
       "default": "./dist/manifest.js"
     },
-    "./manifest.json": "./dist/manifest.json"
+    "./manifest.json": "./dist/manifest.json",
+    "./diagnostics": "./diagnostics.mjs"
   },
   "files": [
     "CHANGELOG.md",
     "README.md",
     "changelog.json",
-    "dist"
+    "dist",
+    "diagnostics.mjs"
   ],
   "absolutejs": {
     "manifestContract": 2,
@@ -96,6 +98,8 @@
         "range": ">=6.0.0 <7",
         "tested": "6.0.2"
       }
-    }
+    },
+    "doctorContract": 1,
+    "doctorHostChecks": true
   }
 }
